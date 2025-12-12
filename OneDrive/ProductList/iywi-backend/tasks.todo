@@ -1,0 +1,16 @@
+tasks:
+  ✔ Remove microstore reference from starter project @done(24-03-07 15:47)
+  ☐ Setup database creation name dynamically
+  ☐ Setup generic file module
+  ☐ Resolve migration files generation with / (slashes) 
+  ☐ Server not restarting after .env changes 
+
+Docker:
+  ☐ volume sync issue.
+
+User Inviattaion API Tasks:
+  ✔ Restrict only admin user to call /user-invite API @done(24-03-07 15:36)
+  ✔ Pass user role and permissions while creating new user through inviattion . Update service method to create user with role and permission once they are available @done(24-03-07 15:37)
+  ✔ Forgot password send email. @done(24-03-07 17:59)
+  ☐ Check all MS auth API's to make changes as per need(E-Mails). 
+  ☐ 

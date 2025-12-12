@@ -1,0 +1,43 @@
+version: "3"
+name: "starter-backend"
+services:
+  postgres:
+    image: postgres:15.5
+    platform: linux/x86_64
+    stdin_open: true
+    tty: true
+    environment:
+      POSTGRES_PASSWORD: "1234"
+      POSTGRES_USER: "root"
+      POSTGRES_DB: "starter"
+    ports:
+      - "5002:5432"
+    volumes:
+      - "./dev/postgres/data:/var/lib/postgresql/data"
+    container_name: postgres
+
+  starter:
+    stdin_open: true
+    tty: true
+    command: sh -c "npm i && npm run start:debug"
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: local
+    image: starter
+    depends_on:
+      - postgres
+    volumes:
+      - ".:/app"
+      - "/app/node_modules"
+      - ".env:/app/.env"
+    environment:
+      - "NODE_ENV=local"
+      # - "MYSQL_USERNAME=sa"
+      # - "MYSQL_PASSWORD=7Tablets!"
+    ports:
+      - "5001:5001"
+      - "9229:9229"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    container_name: starter
